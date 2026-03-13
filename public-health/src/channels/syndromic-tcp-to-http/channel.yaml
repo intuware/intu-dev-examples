@@ -1,0 +1,21 @@
+id: syndromic-tcp-to-http
+enabled: true
+description: "Captures ADT^A04 ED visits via TCP and posts syndromic surveillance payload to public health API"
+tags: [public-health, syndromic, adt, emergency]
+group: public-health
+
+data_types:
+  inbound: hl7v2
+  outbound: json
+
+listener:
+  type: tcp
+  tcp:
+    port: 6663
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - public-health-api-output

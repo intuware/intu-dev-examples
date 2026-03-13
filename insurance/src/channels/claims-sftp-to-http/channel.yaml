@@ -1,0 +1,28 @@
+id: claims-sftp-to-http
+enabled: true
+description: "Picks up X12 837 professional claims from SFTP and forwards to clearinghouse API"
+tags: [insurance, claims, x12, 837]
+group: insurance
+
+data_types:
+  inbound: x12
+  outbound: json
+
+listener:
+  type: sftp
+  sftp:
+    host: sftp
+    port: 22
+    poll_interval: 10s
+    directory: /upload/claims
+    file_pattern: "*.x12"
+    move_to: /upload/claims/processed
+    auth:
+      username: user
+      password: pass
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - clearinghouse-api-output

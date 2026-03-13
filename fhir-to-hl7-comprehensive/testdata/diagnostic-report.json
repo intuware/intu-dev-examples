@@ -1,0 +1,24 @@
+{
+  "resourceType": "DiagnosticReport",
+  "id": "dr-001",
+  "identifier": [
+    { "system": "http://lab.example.org/accession", "value": "ACC-2025-00142" }
+  ],
+  "status": "final",
+  "code": {
+    "coding": [
+      { "system": "http://loinc.org", "code": "58410-2", "display": "Complete blood count (CBC)" }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/pat-001",
+    "display": "John Smith"
+  },
+  "effectiveDateTime": "2025-01-15T10:00:00Z",
+  "result": [
+    { "reference": "Observation/obs-wbc-001", "display": "WBC" },
+    { "reference": "Observation/obs-rbc-001", "display": "RBC" },
+    { "reference": "Observation/obs-hgb-001", "display": "Hemoglobin" }
+  ],
+  "conclusion": "All values within normal limits"
+}

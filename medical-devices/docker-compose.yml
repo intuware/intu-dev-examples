@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: medical-devices-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: intu
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: medical-devices-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  mockserver:
+    image: mockserver/mockserver:latest
+    container_name: medical-devices-mockserver
+    ports:
+      - "1080:1080"
+    environment:
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/expectations.json
+    volumes:
+      - ./mockserver:/config
+
+  intu:
+    build: .
+    container_name: medical-devices-intu
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "6661:6661"
+      - "6662:6662"
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      INTU_POSTGRES_DSN: postgres://postgres:postgres@postgres:5432/intu?sslmode=disable
+
+volumes:
+  pgdata:

@@ -1,0 +1,41 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/eligibility"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": "{\"status\":\"accepted\",\"response\":\"mock 271 eligibility response\"}"
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/claims"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": "{\"status\":\"accepted\",\"message\":\"Claim received\"}"
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/prior-auth"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": "{\"status\":\"accepted\",\"message\":\"Prior auth request received\"}"
+    }
+  }
+]

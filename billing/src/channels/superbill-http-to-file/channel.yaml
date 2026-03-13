@@ -1,0 +1,22 @@
+id: superbill-http-to-file
+enabled: true
+description: "Receives superbill JSON via HTTP and converts to X12 837P claim file"
+tags: [billing, superbill, x12, 837p, claims]
+group: billing
+
+data_types:
+  inbound: json
+  outbound: raw
+
+listener:
+  type: http
+  http:
+    port: 8081
+    path: /superbill
+    methods: [POST]
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - x12-file-output

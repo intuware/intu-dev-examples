@@ -1,0 +1,24 @@
+id: registration-tcp-to-http
+enabled: true
+description: "Routes ADT^A04 registration events to EHR patient registration API"
+tags: [adt, registration, patient-admin]
+group: patient-admin
+
+data_types:
+  inbound: hl7v2
+  outbound: json
+
+listener:
+  type: tcp
+  tcp:
+    port: 6691
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+validator:
+  entrypoint: validator.ts
+
+destinations:
+  - ehr-api-output

@@ -1,0 +1,4 @@
+runtime:
+  profile: dev
+  log_level: debug
+  mode: standalone

@@ -1,0 +1,21 @@
+id: result-tcp-to-http
+enabled: true
+description: "Receives ORU^R01 radiology reports via TCP, transforms to JSON, posts to EHR API"
+tags: [radiology, results]
+group: radiology
+
+data_types:
+  inbound: hl7v2
+  outbound: json
+
+listener:
+  type: tcp
+  tcp:
+    port: 6682
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - ehr-api-output

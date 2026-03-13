@@ -1,0 +1,28 @@
+id: appointment-sftp-to-http
+enabled: true
+description: "Picks up SIU^S12 appointment messages from SFTP and forwards to scheduling API"
+tags: [scheduling, appointments, siu, sftp]
+group: scheduling
+
+data_types:
+  inbound: hl7v2
+  outbound: json
+
+listener:
+  type: sftp
+  sftp:
+    host: sftp
+    port: 22
+    poll_interval: 10s
+    directory: /upload/appointments
+    file_pattern: "*.hl7"
+    move_to: /upload/appointments/processed
+    auth:
+      username: user
+      password: pass
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - scheduling-api-output

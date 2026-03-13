@@ -1,0 +1,42 @@
+export function transform(msg: IntuMessage, ctx: IntuContext): IntuMessage {
+  const raw = msg.body as string;
+  const segments = raw.split("\r").filter(Boolean);
+
+  const msh = segments.find((s) => s.startsWith("MSH|"));
+  const mshParts = msh?.split("|") || [];
+  const timestamp = mshParts[9] || new Date().toISOString().replace(/[-:T.Z]/g, "").slice(0, 14);
+
+  const pid = segments.find((s) => s.startsWith("PID|"));
+  const pidParts = pid?.split("|") || [];
+  const patientId = pidParts[3]?.split("^")[0] || "";
+  const patientName = pidParts[5] || "";
+  const room = pidParts[11]?.split("^")[0] || "";
+
+  const vitals = segments
+    .filter((s) => s.startsWith("OBX|"))
+    .map((obx) => {
+      const parts = obx.split("|");
+      const codeParts = (parts[3] || "").split("^");
+      const obxTimestamp = parts[14] || timestamp;
+      return {
+        code: codeParts[0] || "",
+        name: codeParts[1] || "",
+        value: parts[5] || "",
+        units: parts[6] || "",
+        range: parts[7] || "",
+        flag: parts[8] || "",
+        timestamp: obxTimestamp,
+      };
+    });
+
+  return {
+    body: {
+      patientId,
+      patientName,
+      room,
+      vitals,
+      receivedAt: new Date().toISOString(),
+      channelId: ctx.channelId,
+    },
+  };
+}

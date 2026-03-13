@@ -1,0 +1,21 @@
+id: ihe-xds-to-file
+enabled: true
+description: "Receives IHE XDS.b ProvideAndRegisterDocumentSet requests and extracts documents for local archival"
+tags: [document-exchange, ihe, xds, xds-b]
+group: document-exchange
+
+data_types:
+  inbound: xml
+  outbound: raw
+
+listener:
+  type: ihe
+  ihe:
+    profile: xds_repository
+    port: 8180
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - file-output

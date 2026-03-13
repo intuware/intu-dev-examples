@@ -1,0 +1,19 @@
+{
+  "patientId": "PAT001",
+  "patientName": "John Smith",
+  "referringProvider": {
+    "name": "Dr. Robert Johnson",
+    "npi": "1234567890",
+    "facility": "Springfield General Hospital"
+  },
+  "referredTo": {
+    "name": "Dr. Emily Chen",
+    "npi": "0987654321",
+    "specialty": "Cardiology",
+    "facility": "Heart Center of Springfield"
+  },
+  "reason": "Evaluation of persistent chest pain and elevated troponin levels",
+  "urgency": "routine",
+  "clinicalNotes": "Patient presents with intermittent chest pain x 3 days. ECG shows nonspecific ST changes. Troponin mildly elevated at 0.08 ng/mL.",
+  "requestDate": "2024-01-15"
+}

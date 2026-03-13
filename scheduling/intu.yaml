@@ -1,0 +1,53 @@
+runtime:
+  name: scheduling-example
+  profile: dev
+  log_level: info
+  mode: standalone
+  worker_pool: 4
+  storage:
+    driver: postgres
+    postgres_dsn: ${INTU_POSTGRES_DSN}
+
+channels_dir: src/channels
+
+message_storage:
+  driver: postgres
+  mode: full
+  postgres:
+    dsn: ${INTU_POSTGRES_DSN}
+
+destinations:
+  scheduling-api-output:
+    type: http
+    http:
+      url: http://mockserver:1080/api/appointments
+      method: POST
+      headers:
+        Content-Type: application/json
+  email-alerts:
+    type: smtp
+    smtp:
+      host: mailpit
+      port: 1025
+      from: "noreply@hospital.org"
+      to: ["patient@example.com"]
+      subject: "Appointment Reminder"
+  ehr-api-output:
+    type: http
+    http:
+      url: http://mockserver:1080/api/schedule-import
+      method: POST
+      headers:
+        Content-Type: application/json
+
+dashboard:
+  enabled: true
+  port: 3000
+  auth:
+    provider: basic
+    username: admin
+    password: admin
+
+audit:
+  enabled: true
+  destination: postgres

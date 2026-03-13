@@ -1,0 +1,50 @@
+runtime:
+  name: hie-example
+  profile: dev
+  log_level: info
+  mode: standalone
+  worker_pool: 4
+  storage:
+    driver: postgres
+    postgres_dsn: ${INTU_POSTGRES_DSN}
+
+channels_dir: src/channels
+
+message_storage:
+  driver: postgres
+  mode: full
+  postgres:
+    dsn: ${INTU_POSTGRES_DSN}
+
+destinations:
+  fhir-server-output:
+    type: fhir
+    fhir:
+      base_url: http://hapi-fhir:8080/fhir
+      version: R4
+  hie-api-output:
+    type: http
+    http:
+      url: http://mockserver:1080/api/adt-notifications
+      method: POST
+      headers:
+        Content-Type: application/json
+  direct-message-output:
+    type: direct
+    direct:
+      to: provider@direct.example.com
+      from: hospital@direct.example.com
+      smtp_host: mockserver
+      smtp_port: 1080
+
+dashboard:
+  enabled: true
+  port: 3000
+  auth:
+    provider: basic
+    username: admin
+    password: admin
+
+audit:
+  enabled: true
+  destination: postgres

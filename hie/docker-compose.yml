@@ -1,0 +1,57 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: hie-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: intu
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  hapi-fhir:
+    image: hapiproject/hapi:latest
+    container_name: hie-hapi-fhir
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+
+  mockserver:
+    image: mockserver/mockserver:latest
+    container_name: hie-mockserver
+    ports:
+      - "1080:1080"
+    environment:
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/expectations.json
+    volumes:
+      - ./mockserver:/config
+
+  intu:
+    build: .
+    container_name: hie-intu
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "6661:6661"
+      - "8081:8081"
+      - "8082:8082"
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      INTU_POSTGRES_DSN: postgres://postgres:postgres@postgres:5432/intu?sslmode=disable
+    volumes:
+      - ./output:/app/output
+
+volumes:
+  pgdata:

@@ -1,0 +1,21 @@
+id: result-tcp-to-file
+enabled: true
+description: "Archives intra-facility ORU^R01 lab results to the filesystem"
+tags: [laboratory, results, archive]
+group: laboratory
+
+data_types:
+  inbound: hl7v2
+  outbound: hl7v2
+
+listener:
+  type: tcp
+  tcp:
+    port: 6663
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - file-output

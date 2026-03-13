@@ -1,0 +1,21 @@
+id: dispense-tcp-to-http
+enabled: true
+description: "Receives RDS^O13 dispense messages via MLLP and forwards to EHR REST API as JSON"
+tags: [pharmacy, dispense]
+group: pharmacy
+
+data_types:
+  inbound: hl7v2
+  outbound: json
+
+listener:
+  type: tcp
+  tcp:
+    port: 6672
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - ehr-api-output

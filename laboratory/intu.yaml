@@ -1,0 +1,59 @@
+runtime:
+  name: laboratory-example
+  profile: dev
+  log_level: info
+  mode: standalone
+  worker_pool: 4
+  storage:
+    driver: postgres
+    postgres_dsn: ${INTU_POSTGRES_DSN}
+
+channels_dir: src/channels
+
+message_storage:
+  driver: postgres
+  mode: full
+  postgres:
+    dsn: ${INTU_POSTGRES_DSN}
+
+destinations:
+  lis-tcp-output:
+    type: tcp
+    tcp:
+      host: mockserver
+      port: 7661
+      mode: mllp
+  ehr-api-output:
+    type: http
+    http:
+      url: http://mockserver:1080/api/lab-results
+      method: POST
+      headers:
+        Content-Type: application/json
+  file-output:
+    type: file
+    file:
+      directory: ./output
+      filename_pattern: "{{channelId}}_{{messageId}}_{{timestamp}}.hl7"
+  sftp-output:
+    type: sftp
+    sftp:
+      host: sftp
+      port: 22
+      directory: /upload/reflab-orders
+      filename_pattern: "{{channelId}}_{{messageId}}_{{timestamp}}.hl7"
+      auth:
+        username: user
+        password: pass
+
+dashboard:
+  enabled: true
+  port: 3000
+  auth:
+    provider: basic
+    username: admin
+    password: admin
+
+audit:
+  enabled: true
+  destination: postgres

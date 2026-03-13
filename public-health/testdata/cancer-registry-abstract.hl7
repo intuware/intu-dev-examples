@@ -1,0 +1,6 @@
+MSH|^~\&|EHR_SYSTEM|HOSPITAL|REGISTRY_SYS|STATE_REGISTRY|20240315160000||ORU^R01^ORU_R01|MSG00004|P|2.5.1|||AL|NE
+PID|1||PAT005^^^HOSPITAL^MR||Wilson^Robert^Lee||19650510|M|||555 Cedar Ln^^Springfield^IL^62705||2175553456
+OBR|1|||NAACCR-1^Cancer Registry Abstract^LN|||20240315160000|||||||||ONC001^Chen^Lisa||||||20240315160000|||F
+OBX|1|CE|NAACCR-400^Primary Site^LN||C34.1^Malignant neoplasm of upper lobe, bronchus or lung^ICD-O-3||||||F
+OBX|2|CE|NAACCR-419^Histology^LN||8140/3^Adenocarcinoma^ICD-O-3||||||F
+OBX|3|CE|NAACCR-440^Stage^LN||IIIA^Stage IIIA^AJCC||||||F

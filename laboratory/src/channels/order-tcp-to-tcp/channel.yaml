@@ -1,0 +1,21 @@
+id: order-tcp-to-tcp
+enabled: true
+description: "Routes ORM^O01 lab orders from EHR to Laboratory Information System via MLLP"
+tags: [laboratory, orders]
+group: laboratory
+
+data_types:
+  inbound: hl7v2
+  outbound: hl7v2
+
+listener:
+  type: tcp
+  tcp:
+    port: 6661
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - lis-tcp-output

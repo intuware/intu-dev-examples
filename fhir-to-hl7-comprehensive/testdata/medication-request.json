@@ -1,0 +1,38 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "mr-001",
+  "status": "active",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [
+      { "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "308182", "display": "Amoxicillin 500 MG Oral Capsule" }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/pat-001",
+    "display": "John Smith"
+  },
+  "requester": {
+    "reference": "Practitioner/prac-001",
+    "display": "Dr. Emily Chen"
+  },
+  "authoredOn": "2025-01-15T11:00:00Z",
+  "dosageInstruction": [
+    {
+      "text": "Take 1 capsule by mouth 3 times daily",
+      "doseAndRate": [
+        {
+          "doseQuantity": { "value": 500, "unit": "mg", "system": "http://unitsofmeasure.org" }
+        }
+      ],
+      "route": {
+        "coding": [
+          { "system": "http://snomed.info/sct", "code": "26643006", "display": "Oral route" }
+        ]
+      }
+    }
+  ],
+  "dispenseRequest": {
+    "quantity": { "value": 30, "unit": "capsule" }
+  }
+}

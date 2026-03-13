@@ -1,0 +1,75 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: radiology-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: intu
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  orthanc:
+    image: orthancteam/orthanc
+    container_name: radiology-orthanc
+    restart: unless-stopped
+    ports:
+      - "4242:4242"
+      - "8042:8042"
+
+  hapi-fhir:
+    image: hapiproject/hapi:latest
+    container_name: radiology-hapi-fhir
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+
+  ris-mock:
+    image: alpine/socat
+    container_name: radiology-ris-mock
+    command: TCP-LISTEN:7681,fork,reuseaddr STDOUT
+    ports:
+      - "7681:7681"
+
+  mockserver:
+    image: mockserver/mockserver:latest
+    container_name: radiology-mockserver
+    ports:
+      - "1080:1080"
+    environment:
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/expectations.json
+    volumes:
+      - ./mockserver:/config
+
+  intu:
+    build: .
+    container_name: radiology-intu
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ris-mock:
+        condition: service_started
+    ports:
+      - "6681:6681"
+      - "6682:6682"
+      - "11112:11112"
+      - "11113:11113"
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      INTU_POSTGRES_DSN: postgres://postgres:postgres@postgres:5432/intu?sslmode=disable
+    volumes:
+      - ./output:/app/output
+
+volumes:
+  pgdata:

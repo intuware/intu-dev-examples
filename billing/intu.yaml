@@ -1,0 +1,44 @@
+runtime:
+  name: billing-example
+  profile: dev
+  log_level: info
+  mode: standalone
+  worker_pool: 4
+  storage:
+    driver: postgres
+    postgres_dsn: ${INTU_POSTGRES_DSN}
+
+channels_dir: src/channels
+
+message_storage:
+  driver: postgres
+  mode: full
+  postgres:
+    dsn: ${INTU_POSTGRES_DSN}
+
+destinations:
+  billing-db-output:
+    type: database
+    database:
+      driver: postgres
+      dsn: ${INTU_POSTGRES_DSN}
+      statement: |
+        INSERT INTO charges (charge_id, patient_id, procedure_code, procedure_desc, amount, provider_id, service_date, raw_dft)
+        VALUES ('${charge_id}', '${patient_id}', '${procedure_code}', '${procedure_desc}', ${amount}, '${provider_id}', '${service_date}', '${raw_dft}')
+  x12-file-output:
+    type: file
+    file:
+      directory: ./output
+      filename_pattern: "claim_{{messageId}}_{{timestamp}}.x12"
+
+dashboard:
+  enabled: true
+  port: 3000
+  auth:
+    provider: basic
+    username: admin
+    password: admin
+
+audit:
+  enabled: true
+  destination: postgres

@@ -1,0 +1,48 @@
+runtime:
+  name: medical-devices-example
+  profile: dev
+  log_level: info
+  mode: standalone
+  worker_pool: 4
+  storage:
+    driver: postgres
+    postgres_dsn: ${INTU_POSTGRES_DSN}
+
+channels_dir: src/channels
+
+message_storage:
+  driver: postgres
+  mode: full
+  postgres:
+    dsn: ${INTU_POSTGRES_DSN}
+
+destinations:
+  ehr-api-output:
+    type: http
+    http:
+      url: http://mockserver:1080/api/vitals
+      method: POST
+      headers:
+        Content-Type: application/json
+  email-alerts:
+    type: smtp
+    smtp:
+      host: mailpit
+      port: 1025
+      from: alerts@hospital.org
+      to:
+        - nurse-station@hospital.org
+        - charge-nurse@hospital.org
+      subject: CRITICAL DEVICE ALARM
+
+dashboard:
+  enabled: true
+  port: 3000
+  auth:
+    provider: basic
+    username: admin
+    password: admin
+
+audit:
+  enabled: true
+  destination: postgres

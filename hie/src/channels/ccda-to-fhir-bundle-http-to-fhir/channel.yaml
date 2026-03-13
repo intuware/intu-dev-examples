@@ -1,0 +1,22 @@
+id: ccda-to-fhir-bundle-http-to-fhir
+enabled: true
+description: "Converts CCDA continuity-of-care documents received via HTTP to FHIR R4 transaction bundles and posts to the HIE FHIR server"
+tags: [hie, ccda, fhir, ccd]
+group: hie
+
+data_types:
+  inbound: ccda
+  outbound: fhir_r4
+
+listener:
+  type: http
+  http:
+    port: 8081
+    path: /ccda
+    methods: [POST]
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - fhir-server-output

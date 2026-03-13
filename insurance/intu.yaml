@@ -1,0 +1,60 @@
+runtime:
+  name: insurance-example
+  profile: dev
+  log_level: info
+  mode: standalone
+  worker_pool: 4
+  storage:
+    driver: postgres
+    postgres_dsn: ${INTU_POSTGRES_DSN}
+
+channels_dir: src/channels
+
+message_storage:
+  driver: postgres
+  mode: full
+  postgres:
+    dsn: ${INTU_POSTGRES_DSN}
+
+destinations:
+  payer-api-output:
+    type: http
+    http:
+      url: http://mockserver:1080/api/eligibility
+      method: POST
+      headers:
+        Content-Type: application/json
+  clearinghouse-api-output:
+    type: http
+    http:
+      url: http://mockserver:1080/api/claims
+      method: POST
+      headers:
+        Content-Type: application/json
+  prior-auth-api-output:
+    type: http
+    http:
+      url: http://mockserver:1080/api/prior-auth
+      method: POST
+      headers:
+        Content-Type: application/json
+  billing-db-output:
+    type: database
+    database:
+      driver: postgres
+      dsn: ${INTU_POSTGRES_DSN}
+      statement: |
+        INSERT INTO remittance_payments (claim_id, payment_amount, patient_id, payer_id, payment_date, raw_835)
+        VALUES ('${claim_id}', ${payment_amount}, '${patient_id}', '${payer_id}', '${payment_date}', '${raw_835}')
+
+dashboard:
+  enabled: true
+  port: 3000
+  auth:
+    provider: basic
+    username: admin
+    password: admin
+
+audit:
+  enabled: true
+  destination: postgres

@@ -1,0 +1,21 @@
+id: dicom-to-dicom
+enabled: true
+description: "Routes DICOM images between PACS systems (pass-through)"
+tags: [radiology, dicom, pacs]
+group: radiology
+
+data_types:
+  inbound: binary
+  outbound: binary
+
+listener:
+  type: dicom
+  dicom:
+    port: 11112
+    ae_title: INTU_ROUTER
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - pacs-dicom-output

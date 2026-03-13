@@ -1,0 +1,27 @@
+{
+  "resourceType": "Observation",
+  "id": "obs-001",
+  "status": "final",
+  "code": {
+    "coding": [
+      { "system": "http://loinc.org", "code": "85354-9", "display": "Blood pressure panel" }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/pat-001",
+    "display": "John Smith"
+  },
+  "effectiveDateTime": "2025-01-15T09:00:00Z",
+  "valueQuantity": {
+    "value": 120,
+    "unit": "mmHg",
+    "system": "http://unitsofmeasure.org",
+    "code": "mm[Hg]"
+  },
+  "referenceRange": [
+    {
+      "low": { "value": 90, "unit": "mmHg" },
+      "high": { "value": 140, "unit": "mmHg" }
+    }
+  ]
+}

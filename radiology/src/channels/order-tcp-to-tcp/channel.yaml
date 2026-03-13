@@ -1,0 +1,24 @@
+id: order-tcp-to-tcp
+enabled: true
+description: "Routes ORM^O01 radiology orders from EHR to RIS via MLLP"
+tags: [radiology, orders]
+group: radiology
+
+data_types:
+  inbound: hl7v2
+  outbound: hl7v2
+
+listener:
+  type: tcp
+  tcp:
+    port: 6681
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+validator:
+  entrypoint: validator.ts
+
+destinations:
+  - ris-tcp-output

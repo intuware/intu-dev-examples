@@ -1,0 +1,17 @@
+{
+  "name": "intu-insurance-example",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "intu serve --profile dev",
+    "serve": "intu serve",
+    "start": "intu serve --profile prod",
+    "build": "tsc -p tsconfig.json",
+    "check": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

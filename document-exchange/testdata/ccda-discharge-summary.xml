@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ClinicalDocument xmlns="urn:hl7-org:v3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <typeId root="2.16.840.1.113883.1.3" extension="POCD_HD000040"/>
+  <templateId root="2.16.840.1.113883.10.20.22.1.1"/>
+  <id root="2.16.840.1.113883.4.1" extension="DS-001"/>
+  <code code="18842-5" displayName="Discharge Summary" codeSystem="2.16.840.1.113883.6.1"/>
+  <title>Discharge Summary</title>
+  <effectiveTime value="20240314143000"/>
+  <confidentialityCode code="N" codeSystem="2.16.840.1.113883.5.25"/>
+  <languageCode code="en-US"/>
+  <recordTarget>
+    <patientRole>
+      <id extension="PAT002" root="2.16.840.1.113883.4.1"/>
+      <addr>
+        <streetAddressLine>456 Oak Avenue</streetAddressLine>
+        <city>Portland</city>
+        <state>OR</state>
+        <postalCode>97201</postalCode>
+      </addr>
+      <patient>
+        <name>
+          <given>Jane</given>
+          <family>Doe</family>
+        </name>
+        <administrativeGenderCode code="F" codeSystem="2.16.840.1.113883.5.1"/>
+        <birthTime value="19750520"/>
+      </patient>
+    </patientRole>
+  </recordTarget>
+  <author>
+    <assignedAuthor>
+      <assignedPerson>
+        <name>Dr. Robert Chen</name>
+      </assignedPerson>
+      <representedOrganization>
+        <name>Metro General Hospital</name>
+      </representedOrganization>
+    </assignedAuthor>
+  </author>
+  <component>
+    <structuredBody>
+      <component>
+        <section>
+          <templateId root="2.16.840.1.113883.10.20.22.2.43"/>
+          <code code="46264-8" displayName="Discharge Diagnosis" codeSystem="2.16.840.1.113883.6.1"/>
+          <title>Discharge Diagnoses</title>
+          <text>
+            <list>
+              <item>Pneumonia (ICD-10: J18.9)</item>
+            </list>
+          </text>
+          <entry>
+            <act classCode="ACT" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.3"/>
+              <code code="233604007" displayName="Pneumonia" codeSystem="2.16.840.1.113883.6.96"/>
+              <entryRelationship typeCode="REFR">
+                <observation classCode="OBS" moodCode="EVN">
+                  <value xsi:type="CD" code="J18.9" displayName="Pneumonia, unspecified organism" codeSystem="2.16.840.1.113883.6.90"/>
+                </observation>
+              </entryRelationship>
+            </act>
+          </entry>
+        </section>
+      </component>
+      <component>
+        <section>
+          <templateId root="2.16.840.1.113883.10.20.22.2.1.1"/>
+          <code code="10160-0" displayName="History of Medications" codeSystem="2.16.840.1.113883.6.1"/>
+          <title>Medications at Discharge</title>
+          <text>
+            <list>
+              <item>Azithromycin 500 mg - Oral, Daily for 5 days</item>
+            </list>
+          </text>
+          <entry>
+            <substanceAdministration classCode="SBADM" moodCode="EVN">
+              <templateId root="2.16.840.1.113883.10.20.22.4.16"/>
+              <consumable>
+                <manufacturedProduct>
+                  <manufacturedMaterial>
+                    <code code="302542" displayName="Azithromycin 500 MG Oral Tablet" codeSystem="2.16.840.1.113883.6.88"/>
+                  </manufacturedMaterial>
+                </manufacturedProduct>
+              </consumable>
+              <doseQuantity value="500" unit="mg"/>
+            </substanceAdministration>
+          </entry>
+        </section>
+      </component>
+      <component>
+        <section>
+          <templateId root="2.16.840.1.113883.10.20.22.2.10"/>
+          <code code="8648-8" displayName="Instructions" codeSystem="2.16.840.1.113883.6.1"/>
+          <title>Follow-up Instructions</title>
+          <text>
+            <list>
+              <item>Complete full course of Azithromycin as prescribed</item>
+              <item>Follow up with primary care physician in 7-10 days</item>
+              <item>Return to ED if fever returns or breathing difficulty worsens</item>
+            </list>
+          </text>
+        </section>
+      </component>
+    </structuredBody>
+  </component>
+</ClinicalDocument>

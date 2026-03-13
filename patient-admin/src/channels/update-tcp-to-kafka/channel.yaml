@@ -1,0 +1,24 @@
+id: update-tcp-to-kafka
+enabled: true
+description: "Routes ADT^A08 patient update events to Kafka for downstream consumers"
+tags: [adt, update, kafka, patient-admin]
+group: patient-admin
+
+data_types:
+  inbound: hl7v2
+  outbound: json
+
+listener:
+  type: tcp
+  tcp:
+    port: 6693
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+validator:
+  entrypoint: validator.ts
+
+destinations:
+  - kafka-events

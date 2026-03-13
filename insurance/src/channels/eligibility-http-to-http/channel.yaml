@@ -1,0 +1,22 @@
+id: eligibility-http-to-http
+enabled: true
+description: "Receives X12 270 eligibility inquiry via HTTP and forwards to payer API"
+tags: [insurance, eligibility, x12, 270]
+group: insurance
+
+data_types:
+  inbound: x12
+  outbound: json
+
+listener:
+  type: http
+  http:
+    port: 8081
+    path: /eligibility
+    methods: [POST]
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - payer-api-output

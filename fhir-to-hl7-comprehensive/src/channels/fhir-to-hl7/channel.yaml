@@ -1,0 +1,38 @@
+id: fhir-to-hl7
+enabled: true
+description: "Comprehensive FHIR R4 to HL7v2 gateway — accepts 12 resource types and maps each to the appropriate HL7v2 message"
+tags: [fhir, hl7, comprehensive, gateway]
+group: fhir-to-hl7
+
+data_types:
+  inbound: fhir_r4
+  outbound: hl7v2
+
+listener:
+  type: fhir
+  fhir:
+    port: 8090
+    base_path: /fhir/r4
+    version: R4
+    resources:
+      - Patient
+      - Encounter
+      - Observation
+      - DiagnosticReport
+      - MedicationRequest
+      - AllergyIntolerance
+      - ServiceRequest
+      - Condition
+      - Immunization
+      - Appointment
+      - Coverage
+      - Procedure
+
+transformer:
+  entrypoint: transformer.ts
+
+validator:
+  entrypoint: validator.ts
+
+destinations:
+  - hl7-file-output

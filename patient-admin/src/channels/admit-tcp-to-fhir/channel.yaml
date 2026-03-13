@@ -1,0 +1,24 @@
+id: admit-tcp-to-fhir
+enabled: true
+description: "Routes ADT^A01 admit events to FHIR server as Encounter resources"
+tags: [adt, admit, fhir, patient-admin]
+group: patient-admin
+
+data_types:
+  inbound: hl7v2
+  outbound: fhir_r4
+
+listener:
+  type: tcp
+  tcp:
+    port: 6692
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+validator:
+  entrypoint: validator.ts
+
+destinations:
+  - fhir-server-output

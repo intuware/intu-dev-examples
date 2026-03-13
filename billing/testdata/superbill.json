@@ -1,0 +1,17 @@
+{
+  "patientId": "PAT001",
+  "patientName": "John Smith",
+  "dateOfService": "2024-01-15",
+  "provider": { "npi": "1234567890", "name": "Dr. Robert Johnson" },
+  "facility": { "name": "Springfield Family Medicine", "npi": "9876543210", "address": "456 Medical Dr, Springfield IL 62701" },
+  "diagnoses": [
+    { "code": "J06.9", "description": "Acute upper respiratory infection" },
+    { "code": "R05.9", "description": "Cough" }
+  ],
+  "procedures": [
+    { "cpt": "99213", "description": "Office visit, established patient, moderate complexity", "charge": 150.00, "units": 1 },
+    { "cpt": "87880", "description": "Rapid strep test", "charge": 45.00, "units": 1 }
+  ],
+  "insurance": { "payerId": "BCBS001", "memberId": "XYZ123456", "groupNumber": "GRP789" },
+  "totalCharge": 195.00
+}

@@ -1,0 +1,15 @@
+{
+  "yaml.schemas": {
+    "https://intu.dev/schema/channel.schema.json": "src/channels/**/channel.yaml",
+    "https://intu.dev/schema/profile.schema.json": ["intu.yaml", "intu.*.yaml"]
+  },
+  "json.schemas": [
+    {
+      "fileMatch": ["src/channels/**/channel.yaml"],
+      "url": "https://intu.dev/schema/channel.schema.json"
+    }
+  ],
+  "files.associations": {
+    "*.yaml": "yaml"
+  }
+}

@@ -1,0 +1,21 @@
+id: adt-notification-tcp-to-http
+enabled: true
+description: "Receives ADT^A01 via MLLP and sends admission notification to HIE API"
+tags: [hie, adt, admit, hl7v2]
+group: hie
+
+data_types:
+  inbound: hl7v2
+  outbound: json
+
+listener:
+  type: tcp
+  tcp:
+    port: 6661
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - hie-api-output

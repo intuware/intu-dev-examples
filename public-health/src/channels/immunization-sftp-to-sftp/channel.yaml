@@ -1,0 +1,28 @@
+id: immunization-sftp-to-sftp
+enabled: true
+description: "Picks up VXU^V04 immunization records from SFTP inbox and forwards to state IIS outbox"
+tags: [public-health, immunization, vxu, iis]
+group: public-health
+
+data_types:
+  inbound: hl7v2
+  outbound: hl7v2
+
+listener:
+  type: sftp
+  sftp:
+    host: sftp
+    port: 22
+    poll_interval: 10s
+    directory: /upload/immunization-inbox
+    file_pattern: "*.hl7"
+    move_to: /upload/immunization-inbox/processed
+    auth:
+      username: user
+      password: pass
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - immunization-sftp-output

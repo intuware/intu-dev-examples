@@ -1,0 +1,24 @@
+id: order-tcp-to-tcp
+enabled: true
+description: "Routes RDE^O11 medication orders from EHR to Pharmacy System via MLLP"
+tags: [pharmacy, orders]
+group: pharmacy
+
+data_types:
+  inbound: hl7v2
+  outbound: hl7v2
+
+listener:
+  type: tcp
+  tcp:
+    port: 6671
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+validator:
+  entrypoint: validator.ts
+
+destinations:
+  - pharmacy-tcp-output

@@ -1,0 +1,21 @@
+id: discharge-tcp-to-sftp
+enabled: true
+description: "Routes ADT^A03 discharge events to SFTP for archival"
+tags: [adt, discharge, sftp, patient-admin]
+group: patient-admin
+
+data_types:
+  inbound: hl7v2
+  outbound: hl7v2
+
+listener:
+  type: tcp
+  tcp:
+    port: 6694
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - sftp-output

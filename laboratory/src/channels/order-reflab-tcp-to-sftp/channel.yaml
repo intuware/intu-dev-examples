@@ -1,0 +1,21 @@
+id: order-reflab-tcp-to-sftp
+enabled: true
+description: "Routes outbound ORM^O01 lab orders to external reference lab via SFTP file drop"
+tags: [laboratory, orders, reference-lab]
+group: laboratory
+
+data_types:
+  inbound: hl7v2
+  outbound: hl7v2
+
+listener:
+  type: tcp
+  tcp:
+    port: 6664
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - sftp-output

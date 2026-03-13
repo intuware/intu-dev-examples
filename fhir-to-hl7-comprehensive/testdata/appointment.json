@@ -1,0 +1,35 @@
+{
+  "resourceType": "Appointment",
+  "id": "appt-001",
+  "status": "booked",
+  "appointmentType": {
+    "coding": [
+      { "system": "http://terminology.hl7.org/CodeSystem/v2-0276", "code": "FOLLOWUP", "display": "Follow-up Visit" }
+    ]
+  },
+  "start": "2025-02-01T10:00:00Z",
+  "end": "2025-02-01T10:30:00Z",
+  "participant": [
+    {
+      "actor": {
+        "reference": "Patient/pat-001",
+        "display": "John Smith"
+      },
+      "status": "accepted"
+    },
+    {
+      "actor": {
+        "reference": "Practitioner/prac-001",
+        "display": "Dr. Emily Chen"
+      },
+      "status": "accepted"
+    },
+    {
+      "actor": {
+        "reference": "Location/loc-clinic-01",
+        "display": "Cardiology Clinic Room 3"
+      },
+      "status": "accepted"
+    }
+  ]
+}

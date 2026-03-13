@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: insurance-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: intu
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./scripts/init-billing-db.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  sftp:
+    image: atmoz/sftp
+    container_name: insurance-sftp
+    ports:
+      - "2222:22"
+    command: user:pass:::upload
+    volumes:
+      - sftp-data:/home/user/upload
+
+  mockserver:
+    image: mockserver/mockserver:latest
+    container_name: insurance-mockserver
+    ports:
+      - "1080:1080"
+    environment:
+      MOCKSERVER_INITIALIZATION_JSON_PATH: /config/expectations.json
+    volumes:
+      - ./mockserver:/config
+
+  intu:
+    build: .
+    container_name: insurance-intu
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8081:8081"
+      - "8082:8082"
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      INTU_POSTGRES_DSN: postgres://postgres:postgres@postgres:5432/intu?sslmode=disable
+    volumes:
+      - ./output:/app/output
+
+volumes:
+  pgdata:
+  sftp-data:

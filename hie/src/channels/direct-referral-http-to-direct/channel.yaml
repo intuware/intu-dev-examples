@@ -1,0 +1,22 @@
+id: direct-referral-http-to-direct
+enabled: true
+description: "Receives referral JSON via HTTP and sends structured message via Direct secure messaging"
+tags: [hie, direct, referral]
+group: hie
+
+data_types:
+  inbound: json
+  outbound: json
+
+listener:
+  type: http
+  http:
+    port: 8082
+    path: /referral
+    methods: [POST]
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - direct-message-output

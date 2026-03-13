@@ -1,0 +1,22 @@
+id: prior-auth-http-to-http
+enabled: true
+description: "Receives X12 278 prior authorization request via HTTP and forwards to payer API"
+tags: [insurance, prior-auth, x12, 278]
+group: insurance
+
+data_types:
+  inbound: x12
+  outbound: json
+
+listener:
+  type: http
+  http:
+    port: 8082
+    path: /prior-auth
+    methods: [POST]
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - prior-auth-api-output

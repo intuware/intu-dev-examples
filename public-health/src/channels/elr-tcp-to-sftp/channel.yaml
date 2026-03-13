@@ -1,0 +1,21 @@
+id: elr-tcp-to-sftp
+enabled: true
+description: "Routes reportable lab results (ELR) via TCP/MLLP to state health department SFTP"
+tags: [public-health, elr, reportable, laboratory]
+group: public-health
+
+data_types:
+  inbound: hl7v2
+  outbound: hl7v2
+
+listener:
+  type: tcp
+  tcp:
+    port: 6661
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - state-sftp-output

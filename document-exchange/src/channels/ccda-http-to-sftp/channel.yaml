@@ -1,0 +1,22 @@
+id: ccda-http-to-sftp
+enabled: true
+description: "Receives CCDA documents via HTTP POST and forwards to partner SFTP server"
+tags: [document-exchange, ccda, care-transitions]
+group: document-exchange
+
+data_types:
+  inbound: ccda
+  outbound: raw
+
+listener:
+  type: http
+  http:
+    port: 8081
+    path: /document
+    methods: [POST]
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - sftp-output

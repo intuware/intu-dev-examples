@@ -1,0 +1,28 @@
+id: remittance-sftp-to-db
+enabled: true
+description: "Picks up X12 835 remittance/ERA from SFTP and persists to billing database"
+tags: [insurance, remittance, x12, 835, era]
+group: insurance
+
+data_types:
+  inbound: x12
+  outbound: json
+
+listener:
+  type: sftp
+  sftp:
+    host: sftp
+    port: 22
+    poll_interval: 10s
+    directory: /upload/remittance
+    file_pattern: "*.x12"
+    move_to: /upload/remittance/processed
+    auth:
+      username: user
+      password: pass
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - billing-db-output

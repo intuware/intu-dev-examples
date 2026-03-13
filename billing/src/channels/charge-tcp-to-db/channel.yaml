@@ -1,0 +1,24 @@
+id: charge-tcp-to-db
+enabled: true
+description: "Routes DFT^P03 charge messages from EHR via MLLP to billing database"
+tags: [billing, charges, dft, hl7v2]
+group: billing
+
+data_types:
+  inbound: hl7v2
+  outbound: json
+
+listener:
+  type: tcp
+  tcp:
+    port: 6661
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+validator:
+  entrypoint: validator.ts
+
+destinations:
+  - billing-db-output

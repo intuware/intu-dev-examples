@@ -1,0 +1,6 @@
+patient_id,patient_name,appointment_date,provider,department,location
+PAT101,Maria Garcia,2024-03-20 09:00:00,Dr. James Wilson,Primary Care,Exam Room 3
+PAT102,David Kim,2024-03-20 10:30:00,Dr. Sarah Williams,Orthopedics,Ortho Suite 101
+PAT103,Lisa Thompson,2024-03-21 14:00:00,Dr. Emily Chen,Cardiology,Cardiology Clinic Room 201
+PAT104,Michael Brown,2024-03-22 08:00:00,Dr. Robert Johnson,Neurology,Neuro Lab 2
+PAT105,Jennifer Lee,2024-03-22 11:00:00,Dr. Amanda Foster,Dermatology,Skin Care Center Room 5

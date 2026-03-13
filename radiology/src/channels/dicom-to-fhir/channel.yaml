@@ -1,0 +1,21 @@
+id: dicom-to-fhir
+enabled: true
+description: "Receives DICOM images, extracts metadata, creates FHIR ImagingStudy resources"
+tags: [radiology, dicom, fhir]
+group: radiology
+
+data_types:
+  inbound: binary
+  outbound: json
+
+listener:
+  type: dicom
+  dicom:
+    port: 11113
+    ae_title: INTU_FHIR
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - fhir-server-output

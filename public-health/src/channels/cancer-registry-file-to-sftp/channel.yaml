@@ -1,0 +1,23 @@
+id: cancer-registry-file-to-sftp
+enabled: true
+description: "Picks up cancer registry abstracts from local file watcher and forwards to state registry SFTP"
+tags: [public-health, cancer-registry, naaccr]
+group: public-health
+
+data_types:
+  inbound: hl7v2
+  outbound: hl7v2
+
+listener:
+  type: file
+  file:
+    directory: ./input
+    file_pattern: "*.hl7"
+    poll_interval: 15s
+    move_to: ./input/processed
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - state-sftp-output

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ProvideAndRegisterDocumentSetRequest xmlns="urn:ihe:iti:xds-b:2007">
+  <DocumentMetadata>
+    <PatientId>PAT002</PatientId>
+    <DocumentType>urn:hl7-org:v3:ClinicalDocument</DocumentType>
+    <CreationDate>2024-03-14T14:30:00Z</CreationDate>
+    <MimeType>application/xml</MimeType>
+  </DocumentMetadata>
+  <DocumentContent encoding="base64">PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPGNsaW5pY2FsRG9jdW1lbnQgeG1sbnM9InVybjpubDctb3JnOnYzIj4KICA8dHlwZUlkIHJvb3Q9IjIuMTYuODQwLjEuMTEzODgzLjEuMyIgZXh0ZW5zaW9uPSJQT0NEX0hEMDAwMDQwIi8+CiAgPGNvZGUgY29kZT0iMTg4NDItNSIgZGlzcGxheU5hbWU9IkRpc2NoYXJnZSBTdW1tYXJ5Ii8+CiAgPHRpdGxlPkRpc2NoYXJnZSBTdW1tYXJ5PC90aXRsZT4KICA8cmVjb3JkVGFyZ2V0PgogICAgPHBhdGllbnRSb2xlPgogICAgICA8aWQgZXh0ZW5zaW9uPSJQQVQwMDIiLz4KICAgICAgPHBhdGllbnQ+CiAgICAgICAgPG5hbWU+CiAgICAgICAgICA8Z2l2ZW4+SmFuZTwvZ2l2ZW4+CiAgICAgICAgICA8ZmFtaWx5PkRvZTwvZmFtaWx5PgogICAgICAgIDwvbmFtZT4KICAgICAgPC9wYXRpZW50PgogICAgPC9wYXRpZW50Um9sZT4KICA8L3JlY29yZFRhcmdldD4KPC9jbGluaWNhbERvY3VtZW50Pg==</DocumentContent>
+</ProvideAndRegisterDocumentSetRequest>

@@ -1,0 +1,21 @@
+id: vitals-tcp-to-http
+enabled: true
+description: "Routes ORU^R01 vital signs from bedside monitors to EHR API as JSON"
+tags: [medical-devices, vitals, iot]
+group: medical-devices
+
+data_types:
+  inbound: hl7v2
+  outbound: json
+
+listener:
+  type: tcp
+  tcp:
+    port: 6661
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - ehr-api-output

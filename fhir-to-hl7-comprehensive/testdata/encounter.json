@@ -1,0 +1,37 @@
+{
+  "resourceType": "Encounter",
+  "id": "enc-001",
+  "status": "in-progress",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "subject": {
+    "reference": "Patient/pat-001",
+    "display": "John Smith"
+  },
+  "period": {
+    "start": "2025-01-15T08:30:00Z"
+  },
+  "reasonCode": [
+    {
+      "coding": [
+        { "system": "http://snomed.info/sct", "code": "22298006", "display": "Myocardial infarction" }
+      ],
+      "text": "Acute myocardial infarction"
+    }
+  ],
+  "location": [
+    {
+      "location": {
+        "reference": "Location/loc-icu-01",
+        "display": "ICU Room 4B"
+      }
+    }
+  ],
+  "serviceProvider": {
+    "reference": "Organization/org-001",
+    "display": "Springfield General Hospital"
+  }
+}

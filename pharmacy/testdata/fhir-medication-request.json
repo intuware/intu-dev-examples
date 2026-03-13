@@ -1,0 +1,19 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "medrx001",
+  "status": "active",
+  "intent": "order",
+  "medicationCodeableConcept": {
+    "coding": [{ "system": "http://www.nlm.nih.gov/research/umls/rxnorm", "code": "308182", "display": "Amoxicillin 500 MG Oral Capsule" }]
+  },
+  "subject": { "reference": "Patient/PAT001", "display": "John Smith" },
+  "authoredOn": "2024-01-15",
+  "requester": { "reference": "Practitioner/DOC001", "display": "Dr. Robert Johnson" },
+  "dosageInstruction": [{
+    "text": "Take 1 capsule by mouth three times daily",
+    "timing": { "repeat": { "frequency": 3, "period": 1, "periodUnit": "d" } },
+    "route": { "coding": [{ "system": "http://snomed.info/sct", "code": "26643006", "display": "Oral route" }] },
+    "doseAndRate": [{ "doseQuantity": { "value": 500, "unit": "mg", "system": "http://unitsofmeasure.org", "code": "mg" } }]
+  }],
+  "dispenseRequest": { "numberOfRepeatsAllowed": 2, "quantity": { "value": 30, "unit": "capsules" }, "expectedSupplyDuration": { "value": 10, "unit": "days" } }
+}

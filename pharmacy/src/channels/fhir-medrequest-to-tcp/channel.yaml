@@ -1,0 +1,27 @@
+id: fhir-medrequest-to-tcp
+enabled: true
+description: "Accepts FHIR R4 MedicationRequest and converts to RDE^O11 for pharmacy system"
+tags: [pharmacy, fhir, orders]
+group: pharmacy
+
+data_types:
+  inbound: fhir_r4
+  outbound: hl7v2
+
+listener:
+  type: fhir
+  fhir:
+    port: 8090
+    base_path: /fhir/r4
+    version: R4
+    resources:
+      - MedicationRequest
+
+transformer:
+  entrypoint: transformer.ts
+
+validator:
+  entrypoint: validator.ts
+
+destinations:
+  - pharmacy-tcp-output

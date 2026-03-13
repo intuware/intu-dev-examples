@@ -1,0 +1,24 @@
+id: alarm-tcp-to-email
+enabled: true
+description: "Sends critical device alarms (ORU^R01 with HH/LL/H/L flags) as email alerts"
+tags: [medical-devices, alarms, iot]
+group: medical-devices
+
+data_types:
+  inbound: hl7v2
+  outbound: json
+
+listener:
+  type: tcp
+  tcp:
+    port: 6662
+    mode: mllp
+
+transformer:
+  entrypoint: transformer.ts
+
+validator:
+  entrypoint: validator.ts
+
+destinations:
+  - email-alerts

@@ -1,0 +1,46 @@
+runtime:
+  name: document-exchange-example
+  profile: dev
+  log_level: info
+  mode: standalone
+  worker_pool: 4
+  storage:
+    driver: postgres
+    postgres_dsn: ${INTU_POSTGRES_DSN}
+
+channels_dir: src/channels
+
+message_storage:
+  driver: postgres
+  mode: full
+  postgres:
+    dsn: ${INTU_POSTGRES_DSN}
+
+destinations:
+  sftp-output:
+    type: sftp
+    sftp:
+      host: sftp
+      port: 22
+      directory: /upload/documents
+      filename_pattern: "ccda_{{messageId}}_{{timestamp}}.xml"
+      auth:
+        username: user
+        password: pass
+  file-output:
+    type: file
+    file:
+      directory: ./output
+      filename_pattern: "xds_{{messageId}}_{{timestamp}}.xml"
+
+dashboard:
+  enabled: true
+  port: 3000
+  auth:
+    provider: basic
+    username: admin
+    password: admin
+
+audit:
+  enabled: true
+  destination: postgres

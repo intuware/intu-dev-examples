@@ -1,0 +1,28 @@
+[
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/appointments"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": "{\"status\":\"accepted\",\"message\":\"Appointment received\"}"
+    }
+  },
+  {
+    "httpRequest": {
+      "method": "POST",
+      "path": "/api/schedule-import"
+    },
+    "httpResponse": {
+      "statusCode": 200,
+      "headers": {
+        "Content-Type": ["application/json"]
+      },
+      "body": "{\"status\":\"accepted\",\"message\":\"Schedule import received\"}"
+    }
+  }
+]

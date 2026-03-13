@@ -1,0 +1,24 @@
+id: reminder-db-to-email
+enabled: true
+description: "Polls appointments due within 24 hours and sends reminder emails"
+tags: [scheduling, reminders, database, email]
+group: scheduling
+
+data_types:
+  inbound: raw
+  outbound: raw
+
+listener:
+  type: database
+  database:
+    driver: postgres
+    dsn: ${INTU_POSTGRES_DSN}
+    poll_interval: 30s
+    query: "SELECT * FROM appointments WHERE appointment_date BETWEEN NOW() AND NOW() + INTERVAL '24 hours' AND reminder_sent = FALSE"
+    post_process_statement: "UPDATE appointments SET reminder_sent = TRUE WHERE id = :id"
+
+transformer:
+  entrypoint: transformer.ts
+
+destinations:
+  - email-alerts
