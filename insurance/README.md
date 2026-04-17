@@ -21,6 +21,8 @@ Insurance integrations handle the financial side of healthcare: verifying patien
 - Docker and Docker Compose
 - Node.js 18+ (for transformer compilation)
 
+This example uses PostgreSQL. Intu also supports MySQL, SQL Server, and SQLite -- see the [database destination docs](https://intu.dev/destinations/database/) for other configurations.
+
 ## Quick Start
 
 ```bash

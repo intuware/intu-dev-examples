@@ -7,5 +7,5 @@ FILE="${2:?Usage: send-mllp.sh <port> <hl7-file>}"
 VT=$(printf '\x0b')
 FS=$(printf '\x1c')
 CR=$(printf '\x0d')
-printf '%s%s%s%s' "$VT" "$(cat "$FILE")" "$FS" "$CR" | nc -q1 localhost "$PORT"
+printf '%s%s%s%s' "$VT" "$(cat "$FILE")" "$FS" "$CR" | nc -w 2 localhost "$PORT"
 echo "Sent $(basename "$FILE") to localhost:$PORT"

@@ -13,7 +13,7 @@ This example project demonstrates the **clinical-to-billing bridge** using intu:
 
 - Go 1.25+ and Node.js >= 18
 - `intu-dev` installed globally: `npm install -g intu-dev`
-- PostgreSQL (or use Docker Compose)
+- PostgreSQL (or use Docker Compose). Intu also supports MySQL, SQL Server, and SQLite -- see the [database destination docs](https://intu.dev/destinations/database/) for other configurations.
 
 ## Quick Start
 
