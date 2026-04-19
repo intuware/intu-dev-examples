@@ -22,6 +22,11 @@ destinations:
     fhir:
       base_url: http://hapi-fhir:8080/fhir
       version: R4
+      # The CCDA channel emits a Bundle of type=transaction; tell the engine
+      # to POST it to the base URL (FHIR transaction interaction) instead of
+      # falling back to the default create operation, which would POST to
+      # {base}/Bundle and be rejected with 422 by HAPI.
+      operations: [transaction]
   hie-api-output:
     type: http
     http:
