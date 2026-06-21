@@ -24,7 +24,7 @@ Health Information Exchanges enable clinical data sharing across organizations, 
 # Create .env from example
 cp .env.example .env
 
-# Start the stack (PostgreSQL, HAPI FHIR, MockServer, intu)
+# Start the stack (PostgreSQL, HAPI FHIR, MockServer, Mailpit, intu)
 docker compose up -d
 
 # Wait for services to be ready (~30 seconds), then run tests
@@ -68,6 +68,18 @@ curl -X POST -H "Content-Type: application/json" \
   -d @testdata/referral-request.json \
   http://localhost:8082/referral
 ```
+
+The referral is sent via the Direct (SMTP) connector to Mailpit. View the captured message in the Mailpit web UI at http://localhost:8025.
+
+## Docker Services
+
+| Service | Ports | Purpose |
+|---------|-------|---------|
+| postgres | 5432 | Message storage and audit |
+| hapi-fhir | 8080 | FHIR R4 server (CCDA channel destination) |
+| mockserver | 1080 | Mock HIE API (ADT notifications) |
+| mailpit | 1025 (SMTP), 8025 (Web UI) | SMTP capture for Direct referral messages |
+| intu | 6661, 8081, 8082, 3000 | Integration engine and dashboard |
 
 ## HAPI FHIR Verification
 

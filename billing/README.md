@@ -4,10 +4,12 @@ This example project demonstrates the **clinical-to-billing bridge** using intu:
 
 ## Overview
 
-| Channel | Source | Destination | Purpose |
-|---------|--------|-------------|---------|
-| `charge-tcp-to-db` | TCP 6661 (MLLP) | PostgreSQL | Receives DFT^P03 charge messages, extracts FT1/PID/PV1 data, inserts into `charges` table |
-| `superbill-http-to-file` | HTTP 8081 `/superbill` (POST) | File `./output` | Receives superbill JSON, converts to X12 837P, writes claim file |
+
+| Channel                  | Source                        | Destination     | Purpose                                                                                   |
+| ------------------------ | ----------------------------- | --------------- | ----------------------------------------------------------------------------------------- |
+| `charge-tcp-to-db`       | TCP 6661 (MLLP)               | PostgreSQL      | Receives DFT^P03 charge messages, extracts FT1/PID/PV1 data, inserts into `charges` table |
+| `superbill-http-to-file` | HTTP 8081 `/superbill` (POST) | File `./output` | Receives superbill JSON, converts to X12 837P, writes claim file                          |
+
 
 ## Prerequisites
 
@@ -69,7 +71,7 @@ cat ./output/claim_*.x12
 
 - **intu.yaml**: Runtime `billing-example`, PostgreSQL storage, destinations `billing-db-output` and `x12-file-output`
 - **docker-compose.yml**: Postgres (init script for `charges` table), intu (ports 6661, 8081, 3000)
-- Dashboard: http://localhost:3000 (admin/admin)
+- Dashboard: [http://localhost:3000](http://localhost:3000) (admin/admin)
 
 ## Project Structure
 
@@ -86,5 +88,6 @@ examples/billing/
 │   └── superbill.json
 └── src/channels/
     ├── charge-tcp-to-db/      # DFT^P03 → charges table
-    └── superbill-http-to-file/ # Superbill JSON → 837P file
+    └── superbill-http-to-file/ # Superbill JSON → 837P file 
 ```
+
