@@ -2,7 +2,7 @@
 
 Real-world integration examples organized by healthcare industry vertical. Each folder is a **self-contained intu project** with its own configuration, Docker Compose stack, sample test data, and step-by-step instructions. Pick the vertical that matches your use case, `cd` in, and run `docker-compose up --build`.
 
-Every example includes PostgreSQL-backed message storage so you can explore processed messages in the intu dashboard at [http://localhost:3000](http://localhost:3000) (admin / admin).
+Every example includes SQL-backed message storage (PostgreSQL in these examples; MySQL, SQL Server, and SQLite are also supported) so you can explore processed messages in the intu dashboard at [http://localhost:3000](http://localhost:3000) (admin / admin).
 
 ## Prerequisites
 

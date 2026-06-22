@@ -20,7 +20,7 @@ destinations:
   blood-bank-tcp-output:
     type: tcp
     tcp:
-      host: mockserver
+      host: mllp-echo
       port: 7691
       mode: mllp
   ehr-api-output:

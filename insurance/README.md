@@ -8,18 +8,20 @@ Insurance integrations handle the financial side of healthcare: verifying patien
 
 ## Channels
 
-| Channel | Source | Destination | Transaction | Description |
-|---------|--------|-------------|-------------|-------------|
-| eligibility-http-to-http | HTTP :8081/eligibility | Payer API | X12 270 | Receives eligibility inquiry, forwards to payer |
-| claims-sftp-to-http | SFTP /upload/claims | Clearinghouse API | X12 837P | Picks up professional claims, forwards to clearinghouse |
-| remittance-sftp-to-db | SFTP /upload/remittance | PostgreSQL | X12 835 | Processes ERA, persists payments to billing DB |
-| prior-auth-http-to-http | HTTP :8082/prior-auth | Payer API | X12 278 | Receives prior auth request, forwards to payer |
+| Channel                  | Source                  | Destination       | Transaction | Description                                             |
+| ------------------------ | ----------------------- | ----------------- | ----------- | ------------------------------------------------------- |
+| eligibility-http-to-http | HTTP :8081/eligibility  | Payer API         | X12 270     | Receives eligibility inquiry, forwards to payer         |
+| claims-sftp-to-http      | SFTP /upload/claims     | Clearinghouse API | X12 837P    | Picks up professional claims, forwards to clearinghouse |
+| remittance-sftp-to-db    | SFTP /upload/remittance | PostgreSQL        | X12 835     | Processes ERA, persists payments to billing DB          |
+| prior-auth-http-to-http  | HTTP :8082/prior-auth   | Payer API         | X12 278     | Receives prior auth request, forwards to payer          |
 
 ## Prerequisites
 
 - [intu](https://github.com/intuware/intu) CLI
 - Docker and Docker Compose
 - Node.js 18+ (for transformer compilation)
+
+This example uses PostgreSQL. Intu also supports MySQL, SQL Server, and SQLite -- see the [database destination docs](https://intu.dev/destinations/database/) for other configurations.
 
 ## Quick Start
 

@@ -34,6 +34,13 @@ services:
     volumes:
       - ./mockserver:/config
 
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: hie-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
   intu:
     build: .
     container_name: hie-intu

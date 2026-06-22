@@ -24,6 +24,8 @@ This project showcases common scheduling integration patterns:
 - **intu** CLI — for local development (build from repo or install)
 - **Node.js** ≥ 18 — for TypeScript compilation and `intu-dev` runtime
 
+This example uses PostgreSQL. Intu also supports MySQL, SQL Server, and SQLite -- see the [database destination docs](https://intu.dev/destinations/database/) for other configurations.
+
 ## Quick Start
 
 ```bash

@@ -22,9 +22,10 @@ services:
     container_name: document-exchange-sftp
     ports:
       - "2222:22"
-    command: user:pass:::upload
+    command: user:pass:1000:100:upload
     volumes:
       - sftp-data:/home/user/upload
+      - ./scripts/sftp-init.sh:/etc/sftp.d/fix-perms.sh:ro
 
   intu:
     build: .
