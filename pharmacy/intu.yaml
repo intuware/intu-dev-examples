@@ -20,7 +20,7 @@ destinations:
   pharmacy-tcp-output:
     type: tcp
     tcp:
-      host: mockserver
+      host: mllp-echo
       port: 7671
       mode: mllp
   ehr-api-output:
