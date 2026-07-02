@@ -27,6 +27,19 @@ services:
     volumes:
       - ./mockserver:/config
 
+  mllp-echo:
+    image: alpine:3.19
+    container_name: pharmacy-mllp-echo
+    volumes:
+      - ./scripts/mllp-echo.sh:/mllp-echo.sh:ro
+    command:
+      - sh
+      - -c
+      - |
+        apk add --no-cache socat > /dev/null 2>&1
+        echo "MLLP echo listener started on :7671"
+        socat TCP-LISTEN:7671,reuseaddr,fork EXEC:/mllp-echo.sh
+
   intu:
     build: .
     container_name: pharmacy-intu
